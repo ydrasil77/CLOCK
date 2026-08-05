@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useWeather } from "./hooks/useWeather";
 import { useAudio } from "./hooks/useAudio";
 import { WeatherBackground } from "./components/WeatherBackground";
@@ -41,15 +41,7 @@ function hashColor(key: string) {
 }
 const minutesSinceMidnight = (d: Date) => d.getHours() * 60 + d.getMinutes();
 const mod = (n: number, m: number) => ((n % m) + m) % m;
-function arcPath(cx: number, cy: number, r: number, startDeg: number, endDeg: number) {
-    const toRad = (deg: number) => (deg - 90) * (Math.PI / 180);
-    const s = toRad(startDeg); const e = toRad(endDeg);
-    const x1 = cx + r * Math.cos(s); const y1 = cy + r * Math.sin(s);
-    const x2 = cx + r * Math.cos(e); const y2 = cy + r * Math.sin(e);
-    let d = endDeg - startDeg; if (d < 0) d += 360; // support wrap
-    const large = d <= 180 ? 0 : 1;
-    return `M ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2}`;
-}
+
 
 // Build a filled "cake slice" (pie wedge) from center to the outer radius
 function wedgePath(cx: number, cy: number, r: number, startDeg: number, endDeg: number) {
@@ -341,7 +333,7 @@ export default function RoundGoogleCalendarClock() {
     }, [segments, playSound, appointmentSound]);
 
     // Geometry
-    const size = 520; const cx = size / 2; const cy = size / 2; const radius = size * 0.42; const labelR_AM = radius - 22; const labelR_PM = radius - 44;
+    const size = 520; const cx = size / 2; const cy = size / 2; const radius = size * 0.42;
 
     // Hands angles (already 12h‑based)
     const h = now.getHours(); const m = now.getMinutes(); const s = now.getSeconds();

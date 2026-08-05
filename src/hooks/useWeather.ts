@@ -61,7 +61,7 @@ export function useWeather() {
             (position) => {
                 fetchWeather(position.coords.latitude, position.coords.longitude);
             },
-            (err) => {
+            () => {
                 // Default to London if denied
                 console.warn("Geolocation denied, defaulting to London");
                 fetchWeather(51.5074, -0.1278);
